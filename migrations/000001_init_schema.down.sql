@@ -1,0 +1,2 @@
+DROP TABLE IF EXISTS articles_kd7;
+DROP TABLE IF EXISTS authors;
