@@ -58,6 +58,15 @@ FROM articles_kd7 a
 INNER JOIN authors au ON au.id = a.author_id
 ORDER BY a.created_at DESC, a.id DESC
 LIMIT 21;
+
+EXPLAIN ANALYZE
+SELECT a.id, a.author_id, au.name AS author_name, a.title, a.body, a.created_at
+FROM articles_kd7 a
+INNER JOIN authors au ON au.id = a.author_id
+WHERE a.created_at <= '2026-11-01 00:00:00.000000'
+  AND (a.created_at < '2026-11-01 00:00:00.000000' OR a.id < 'art-seed-000900000')
+ORDER BY a.created_at DESC, a.id DESC
+LIMIT 21;
 "
 
 run_plan "02-large-author-filter" "
@@ -75,6 +84,15 @@ EXPLAIN ANALYZE
 SELECT a.id, a.author_id, 'Nusantara Wire' AS author_name, a.title, a.body, a.created_at
 FROM articles_kd7 a
 WHERE a.author_id = 'auth-syndication-0001'
+ORDER BY a.created_at DESC, a.id DESC
+LIMIT 21;
+
+EXPLAIN ANALYZE
+SELECT a.id, a.author_id, 'Nusantara Wire' AS author_name, a.title, a.body, a.created_at
+FROM articles_kd7 a
+WHERE a.author_id = 'auth-syndication-0001'
+  AND a.created_at <= '2026-03-01 00:00:00.000000'
+  AND (a.created_at < '2026-03-01 00:00:00.000000' OR a.id < 'art-seed-000150000')
 ORDER BY a.created_at DESC, a.id DESC
 LIMIT 21;
 "
@@ -103,7 +121,7 @@ EXPLAIN
 SELECT a.id, a.author_id, au.name AS author_name, a.title, a.body, a.created_at
 FROM articles_kd7 a
 INNER JOIN authors au ON au.id = a.author_id
-WHERE MATCH(a.title, a.body) AGAINST ('skalabilitas' IN NATURAL LANGUAGE MODE)
+WHERE MATCH(a.title, a.body) AGAINST ('logistik' IN NATURAL LANGUAGE MODE)
 ORDER BY a.created_at DESC, a.id DESC
 LIMIT 21;
 
@@ -111,7 +129,15 @@ EXPLAIN ANALYZE
 SELECT a.id, a.author_id, au.name AS author_name, a.title, a.body, a.created_at
 FROM articles_kd7 a
 INNER JOIN authors au ON au.id = a.author_id
-WHERE MATCH(a.title, a.body) AGAINST ('skalabilitas' IN NATURAL LANGUAGE MODE)
+WHERE MATCH(a.title, a.body) AGAINST ('logistik' IN NATURAL LANGUAGE MODE)
+ORDER BY a.created_at DESC, a.id DESC
+LIMIT 21;
+
+EXPLAIN ANALYZE
+SELECT a.id, a.author_id, au.name AS author_name, a.title, a.body, a.created_at
+FROM articles_kd7 a
+INNER JOIN authors au ON au.id = a.author_id
+WHERE MATCH(a.title, a.body) AGAINST ('microservices' IN NATURAL LANGUAGE MODE)
 ORDER BY a.created_at DESC, a.id DESC
 LIMIT 21;
 

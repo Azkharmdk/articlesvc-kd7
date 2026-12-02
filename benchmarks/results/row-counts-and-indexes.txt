@@ -1,0 +1,33 @@
++---------------+
+| total_authors |
++---------------+
+|         20000 |
++---------------+
++----------------+
+| total_articles |
++----------------+
+|        1000000 |
++----------------+
++-----------------------+---------------+
+| author_id             | article_count |
++-----------------------+---------------+
+| auth-longtail-0001    |            52 |
+| auth-syndication-0001 |        300000 |
++-----------------------+---------------+
++---------------------------+
+| duplicate_budi_author_ids |
++---------------------------+
+|                         5 |
++---------------------------+
++--------------+------------+---------------------------------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| Table        | Non_unique | Key_name                        | Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
++--------------+------------+---------------------------------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| articles_kd7 |          0 | PRIMARY                         |            1 | id          | A         |      958064 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| articles_kd7 |          1 | idx_articles_kd7_author_created |            1 | author_id   | A         |       20327 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| articles_kd7 |          1 | idx_articles_kd7_author_created |            2 | created_at  | D         |      958064 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| articles_kd7 |          1 | idx_articles_kd7_author_created |            3 | id          | D         |      958064 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| articles_kd7 |          1 | idx_articles_kd7_created_id     |            1 | created_at  | D         |      958064 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| articles_kd7 |          1 | idx_articles_kd7_created_id     |            2 | id          | D         |      958064 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| articles_kd7 |          1 | ftx_articles_kd7_title_body     |            1 | title       | NULL      |      958064 |     NULL |   NULL |      | FULLTEXT   |         |               | YES     | NULL       |
+| articles_kd7 |          1 | ftx_articles_kd7_title_body     |            2 | body        | NULL      |      958064 |     NULL |   NULL |      | FULLTEXT   |         |               | YES     | NULL       |
++--------------+------------+---------------------------------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+

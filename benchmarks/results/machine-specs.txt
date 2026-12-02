@@ -1,0 +1,10 @@
+=== Timestamp ===
+2026-12-02T08:08:51Z
+=== Host Machine ===
+Darwin Azkhas-MacBook-Air.local 24.6.0 Darwin Kernel Version 24.6.0: Wed Nov  5 21:34:00 PST 2025; root:xnu-11417.140.69.705.2~1/RELEASE_ARM64_T8132 arm64
+CPU: Apple M4
+Cores: 10
+MemoryBytes: 17179869184
+=== MySQL Server Version & Buffer Pool ===
+mysql_version	buffer_pool_bytes	ft_min_token_size
+8.4.13	1073741824	3
