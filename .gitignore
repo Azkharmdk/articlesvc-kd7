@@ -1,0 +1,22 @@
+# Binaries and build artifacts
+/bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Environment files (never commit real secrets)
+.env
+.env.local
+
+# IDE and OS files
+.DS_Store
+.idea/
+.vscode/
+
+# Temporary benchmark/log artifacts
+*.log
+tmp/
