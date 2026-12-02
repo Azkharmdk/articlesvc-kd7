@@ -1,0 +1,80 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: articlesvc-kd7-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-articlesvc_kd7}
+      MYSQL_USER: ${DB_USER:-articlesvc}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-articlesvc}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpass}
+    command:
+      - --innodb-buffer-pool-size=1G
+      - --innodb-redo-log-capacity=512M
+      - --max-connections=200
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+
+  migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: articlesvc-kd7-migrate
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: ${DB_USER:-articlesvc}
+      DB_PASSWORD: ${DB_PASSWORD:-articlesvc}
+      DB_NAME: ${DB_NAME:-articlesvc_kd7}
+    entrypoint: ["/app/articlesvc-migrate"]
+    restart: "no"
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: articlesvc-kd7-api
+    depends_on:
+      mysql:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      APP_PORT: 8080
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: ${DB_USER:-articlesvc}
+      DB_PASSWORD: ${DB_PASSWORD:-articlesvc}
+      DB_NAME: ${DB_NAME:-articlesvc_kd7}
+      DB_MAX_OPEN_CONNS: ${DB_MAX_OPEN_CONNS:-50}
+      DB_MAX_IDLE_CONNS: ${DB_MAX_IDLE_CONNS:-25}
+      DB_QUERY_TIMEOUT: ${DB_QUERY_TIMEOUT:-5s}
+      CACHE_ENABLED: ${CACHE_ENABLED:-true}
+      CACHE_MAX_ENTRIES: ${CACHE_MAX_ENTRIES:-10000}
+      CACHE_TTL: ${CACHE_TTL:-10s}
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/healthz >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
